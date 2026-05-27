@@ -9,7 +9,7 @@ import { FeaturesSection, FinalCta, HowItWorksSection } from "@/components/softr
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Softrix — Your Message. Your Secret." },
+      { title: "Softrix Your Message. Your Secret." },
       { name: "description", content: "Write a private message, protect it with a password and share it by link or QR code. Only the right password unlocks it." },
       { property: "og:title", content: "Softrix — Your Message. Your Secret." },
       { property: "og:description", content: "Password‑protected secret text and voice messages, shared by private link or QR code." },
