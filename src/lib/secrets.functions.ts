@@ -124,7 +124,7 @@ export const createSecret = createServerFn({ method: "POST" })
       password_salt: sealed.passwordSalt,
       hint: data.hint || null,
       storage_path: storagePath,
-      mime_type: data.kind === "voice" ? data.mimeType!.split(";")[0] : null,
+      mime_type: data.kind === "voice" ? (data.mimeType!.split(";")[0] ?? null) : null,
       expires_at: expiresAt?.toISOString() ?? null,
       max_attempts: data.maxAttempts || null,
     });

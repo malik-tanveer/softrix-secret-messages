@@ -84,7 +84,7 @@ function Chips<T extends string | number>({ options, value, onChange, label }: {
   );
 }
 
-function FieldError({ msg }: { msg?: string }) {
+function FieldError({ msg }: { msg?: string | undefined }) {
   if (!msg) return null;
   return <p className="mt-1.5 text-sm text-destructive" role="alert">{msg}</p>;
 }

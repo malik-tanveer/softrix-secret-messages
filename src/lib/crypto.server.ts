@@ -6,6 +6,7 @@ import { timingSafeEqual } from "node:crypto";
 
 const enc = new TextEncoder();
 const ITERATIONS = 100_000;
+const bs = (u: Uint8Array) => u as unknown as BufferSource;
 
 export const toB64 = (bytes: Uint8Array) => Buffer.from(bytes).toString("base64");
 export const fromB64 = (s: string) => new Uint8Array(Buffer.from(s, "base64"));
@@ -32,12 +33,12 @@ async function derive(password: string, salt: Uint8Array) {
   ]);
   const bits = new Uint8Array(
     await crypto.subtle.deriveBits(
-      { name: "PBKDF2", hash: "SHA-256", salt, iterations: ITERATIONS },
+      { name: "PBKDF2", hash: "SHA-256", salt: bs(salt), iterations: ITERATIONS },
       base,
       512,
     ),
   );
-  const verifier = new Uint8Array(await crypto.subtle.digest("SHA-256", bits.slice(0, 32)));
+  const verifier = new Uint8Array(await crypto.subtle.digest("SHA-256", bs(bits.slice(0, 32))));
   return { verifier, keyMaterial: bits.slice(32, 64) };
 }
 
@@ -46,9 +47,9 @@ async function contentKey(keyMaterial: Uint8Array, keySalt: Uint8Array) {
   const ikm = new Uint8Array(keyMaterial.length + sk.length);
   ikm.set(keyMaterial);
   ikm.set(sk, keyMaterial.length);
-  const hk = await crypto.subtle.importKey("raw", ikm, "HKDF", false, ["deriveKey"]);
+  const hk = await crypto.subtle.importKey("raw", bs(ikm), "HKDF", false, ["deriveKey"]);
   return crypto.subtle.deriveKey(
-    { name: "HKDF", hash: "SHA-256", salt: keySalt, info: enc.encode("softrix-content-v1") },
+    { name: "HKDF", hash: "SHA-256", salt: bs(keySalt), info: enc.encode("softrix-content-v1") },
     hk,
     { name: "AES-GCM", length: 256 },
     false,
@@ -63,7 +64,7 @@ export async function sealSecret(password: string, plaintext: Uint8Array) {
   const { verifier, keyMaterial } = await derive(password, passwordSalt);
   const key = await contentKey(keyMaterial, keySalt);
   const ciphertext = new Uint8Array(
-    await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, plaintext),
+    await crypto.subtle.encrypt({ name: "AES-GCM", iv: bs(iv) }, key, bs(plaintext)),
   );
   return {
     ciphertext,
@@ -85,13 +86,13 @@ export async function openSecret(
   const key = await contentKey(keyMaterial, fromB64(rec.keySalt));
   const iv = fromB64(rec.iv);
   return async (ciphertext: Uint8Array) =>
-    new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ciphertext));
+    new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: bs(iv) }, key, bs(ciphertext)));
 }
 
 export async function visitorKey(ip: string) {
   const digest = await crypto.subtle.digest(
     "SHA-256",
-    new Uint8Array([...enc.encode("rl:"), ...serverKey(), ...enc.encode(ip)]),
+    bs(new Uint8Array([...enc.encode("rl:"), ...serverKey(), ...enc.encode(ip)])),
   );
   return Buffer.from(digest).toString("base64url").slice(0, 32);
 }

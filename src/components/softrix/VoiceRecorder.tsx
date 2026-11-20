@@ -25,7 +25,10 @@ export function VoiceRecorder({ value, onChange }: { value: VoiceValue; onChange
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (!value) return setUrl(null);
+    if (!value) {
+      setUrl(null);
+      return undefined;
+    }
     const u = URL.createObjectURL(value.blob);
     setUrl(u);
     return () => URL.revokeObjectURL(u);
@@ -54,8 +57,14 @@ export function VoiceRecorder({ value, onChange }: { value: VoiceValue; onChange
         const blob = new Blob(chunks.current, { type });
         stopTracks();
         setRecording(false);
-        if (blob.size > MAX_AUDIO_BYTES) return toast.error("Recording is larger than 10 MB.");
-        if (blob.size === 0) return toast.error("Nothing was recorded. Please try again.");
+        if (blob.size > MAX_AUDIO_BYTES) {
+          toast.error("Recording is larger than 10 MB.");
+          return;
+        }
+        if (blob.size === 0) {
+          toast.error("Nothing was recorded. Please try again.");
+          return;
+        }
         onChange({ blob, mimeType: type, name: "Voice recording" });
       };
       recRef.current = rec;
@@ -79,8 +88,14 @@ export function VoiceRecorder({ value, onChange }: { value: VoiceValue; onChange
 
   function onFile(f: File | undefined) {
     if (!f) return;
-    if (!f.type.startsWith("audio/")) return toast.error("Please choose an audio file.");
-    if (f.size > MAX_AUDIO_BYTES) return toast.error("Audio files must be under 10 MB.");
+    if (!f.type.startsWith("audio/")) {
+      toast.error("Please choose an audio file.");
+      return;
+    }
+    if (f.size > MAX_AUDIO_BYTES) {
+      toast.error("Audio files must be under 10 MB.");
+      return;
+    }
     onChange({ blob: f, mimeType: f.type, name: f.name });
   }
 
