@@ -1,7 +1,17 @@
 import type { ReactNode } from "react";
 import { PageShell } from "./PageShell";
 
-export function InformationPage({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro: string; children: ReactNode }) {
+export function InformationPage({
+  eyebrow,
+  title,
+  intro,
+  children,
+}: {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  children: ReactNode;
+}) {
   return (
     <PageShell>
       <header className="border-b border-border bg-secondary/30">
@@ -17,5 +27,12 @@ export function InformationPage({ eyebrow, title, intro, children }: { eyebrow: 
 }
 
 export function LegalSection({ title, children }: { title: string; children: ReactNode }) {
-  return <section className="space-y-3"><h2 className="text-xl font-semibold text-foreground">{title}</h2><div className="space-y-3 text-base leading-7 text-muted-foreground">{children}</div></section>;
+  return (
+    <section className="space-y-3 border-b border-border pb-8 last:border-0 last:pb-0">
+      <h2 className="text-lg font-semibold leading-snug text-foreground sm:text-xl">{title}</h2>
+      <div className="space-y-3 text-sm leading-7 text-muted-foreground sm:text-base">
+        {children}
+      </div>
+    </section>
+  );
 }

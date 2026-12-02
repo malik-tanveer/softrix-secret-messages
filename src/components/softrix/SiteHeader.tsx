@@ -8,9 +8,9 @@ import { Logo } from "./Logo";
 
 const NAV = [
   { to: "/", label: "Home" },
-  { to: "/how-it-works", label: "How It Works" },
-  { to: "/features", label: "Features" },
   { to: "/about", label: "About" },
+  { to: "/features", label: "Features" },
+  { to: "/how-it-works", label: "How It Works" },
 ] as const;
 
 export function SiteHeader() {

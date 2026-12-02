@@ -1,15 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import logo from "@/assets/softrix-logo.png.asset.json";
 import { cn } from "@/lib/utils";
 
 export function LogoMark({ className }: { className?: string }) {
   return (
     <img
-      src={logo.url}
+      src="/favicon.png"
       alt="Softrix logo"
-      width={838}
-      height={935}
-      className={cn("h-8 w-auto object-contain", className)}
+      width={64}
+      height={64}
+      className={cn("h-7 w-7 object-contain", className)}
     />
   );
 }

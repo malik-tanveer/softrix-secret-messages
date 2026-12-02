@@ -1,4 +1,4 @@
-const SITE_URL = "https://hushnote-secret-messages.lovable.app";
+const SITE_URL = (import.meta.env.VITE_SITE_URL || "https://example.com").replace(/\/+$/, "");
 
 export function informationHead(title: string, description: string, path: string) {
   const pageTitle = `${title} — Softrix`;
