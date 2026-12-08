@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Softrix — Your Message. Your Secret." },
       { name: "description", content: "Password-protected secret messages shared by private link or QR code." },
-      { name: "author", content: "Softrix" },
+      { name: "author", content: "Malik Tanveer" },
       { name: "theme-color", content: "#0B2E33" },
       { property: "og:title", content: "Softrix — Your Message. Your Secret." },
       { property: "og:description", content: "Password-protected secret messages shared by private link or QR code." },

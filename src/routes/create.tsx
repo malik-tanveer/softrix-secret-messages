@@ -154,7 +154,7 @@ function CreatePage() {
           <div className="text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">New secret</p>
             <h1 className="mt-3 text-4xl font-semibold text-foreground sm:text-5xl">Create your secret</h1>
-            <p className="mx-auto mt-3 max-w-md text-muted-foreground">Your message is encrypted before it's stored. Not even we can read it without the password.</p>
+            <p className="mx-auto mt-3 max-w-md text-muted-foreground">Your message is encrypted on the server before storage and unlocked with the password you choose.</p>
           </div>
 
           <form onSubmit={onSubmit} noValidate className="mt-10 space-y-5">
@@ -273,7 +273,7 @@ function CreatePage() {
                 <div>
                   <p className="mb-2.5 flex items-center gap-2 text-sm font-medium text-foreground"><ShieldAlert className="h-4 w-4 text-teal" /> Maximum attempts</p>
                   <Chips label="Maximum attempts" options={ATTEMPT_OPTIONS} value={maxAttempts} onChange={setMaxAttempts} />
-                  <p className="mt-2 text-xs text-muted-foreground">After too many wrong passwords the secret is permanently destroyed.</p>
+                  <p className="mt-2 text-xs text-muted-foreground">When a selected attempt limit is reached, access is blocked and stored content is cleared. See our Privacy Policy for deletion limitations.</p>
                 </div>
               </div>
             </Card>

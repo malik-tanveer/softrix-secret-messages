@@ -2,6 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Lock, ShieldCheck, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FlowVisual } from "@/components/softrix/FlowVisual";
+import { DeveloperProfile } from "@/components/softrix/DeveloperProfile";
 import { PageShell } from "@/components/softrix/PageShell";
 import { FeaturesSection, FinalCta, HowItWorksSection } from "@/components/softrix/sections";
 
@@ -61,6 +62,7 @@ function Index() {
       </section>
       <FeaturesSection />
       <HowItWorksSection />
+      <DeveloperProfile />
       <FinalCta />
     </PageShell>
   );

@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Reuse DeveloperProfile and DeveloperLinks for creator identity and social links so credits stay consistent across pages and the footer.
+- Informational leaf routes use InformationPage and informationHead to keep styling and self-referencing metadata consistent.
+- The receiver route delegates to existing secret server functions; keep encryption and secret storage logic unchanged during presentation work.

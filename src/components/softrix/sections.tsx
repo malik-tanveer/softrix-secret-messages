@@ -14,9 +14,9 @@ import { Button } from "@/components/ui/button";
 const FEATURES = [
   { icon: ShieldCheck, title: "Password Protected Messages", body: "Every secret is sealed with a password you choose. Without it, nothing opens." },
   { icon: MessageSquareText, title: "Secret Text Messages", body: "Write naturally in any language. We encrypt it with AES‑256 before it's stored." },
-  { icon: AudioLines, title: "Private Voice Messages", body: "Record or upload audio. The file is encrypted end to end on our servers." },
+  { icon: AudioLines, title: "Private Voice Messages", body: "Record or upload audio. The file is encrypted on the server before it is stored." },
   { icon: QrCode, title: "QR Code Sharing", body: "Every secret gets its own QR code, ready to copy, download or share." },
-  { icon: Link2, title: "Unique Secret Links", body: "Unguessable 128‑bit links, one per secret. No accounts, no trail." },
+  { icon: Link2, title: "Unique Secret Links", body: "Random 128‑bit links, one per secret. Create and share without an account." },
   { icon: Unlock, title: "Instant Message Unlocking", body: "Your receiver enters the password and the message reveals itself in seconds." },
 ];
 
@@ -71,8 +71,8 @@ export function HowItWorksSection() {
       <div className="relative mx-auto max-w-6xl px-5">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-mist">How it works</p>
-          <h2 className="mt-3 text-3xl font-semibold sm:text-4xl md:text-5xl">Three steps. Zero exposure.</h2>
-          <p className="mt-4 text-base text-ink-muted sm:text-lg">From your words to their eyes only — without anyone in between reading along.</p>
+          <h2 className="mt-3 text-3xl font-semibold sm:text-4xl md:text-5xl">Three steps. A little more privacy.</h2>
+          <p className="mt-4 text-base text-ink-muted sm:text-lg">Password-protected sharing for the person you choose to trust.</p>
         </div>
         <ol className="mt-14 grid gap-5 md:grid-cols-3">
           {STEPS.map((s, i) => (
