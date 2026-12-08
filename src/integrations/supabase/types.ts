@@ -21,6 +21,7 @@ export type Database = {
           key: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           count?: number
@@ -53,6 +54,7 @@ export type Database = {
           password_salt: string
           storage_path: string | null
         }
+        ComputedFields: never
         Insert: {
           attempts_used?: number
           ciphertext?: string | null
